@@ -1,0 +1,10 @@
+# Default ignored files
+/../../smart_text_summarizer /.idea/shelf/
+/../../smart_text_summarizer /.idea/workspace.xml
+# Ignored default folder with query files
+/../../smart_text_summarizer /.idea/queries/
+# Datasource local storage ignored files
+/../../smart_text_summarizer /.idea/dataSources/
+/../../smart_text_summarizer /.idea/dataSources.local.xml
+# Editor-based HTTP Client requests
+/../../smart_text_summarizer /.idea/httpRequests/

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<body style="background:#1e1e2f;color:white;font-family:Arial;">
+
+<h2>Welcome {{ user }}</h2>
+
+<a href="{{ url_for('clear_chat') }}">
+    <button style="background:orange;">Clear Chats</button>
+</a>
+
+<a href="{{ url_for('logout') }}">
+    <button style="background:red;">Logout</button>
+</a>
+
+<hr>
+
+{% for chat in chats %}
+<div style="background:#444;padding:10px;margin-bottom:10px;">
+<b>You:</b><br>{{ chat[1] }}
+</div>
+
+<div style="background:#222;padding:10px;margin-bottom:20px;">
+<b>Summary:</b><br>{{ chat[2] }}
+<br><br>
+<a href="{{ url_for('download', chat_id=chat[0]) }}">
+<button style="background:green;">Download PDF</button>
+</a>
+</div>
+{% endfor %}
+
+<hr>
+
+<form method="POST" enctype="multipart/form-data">
+<textarea name="text" style="width:100%;height:100px;"></textarea>
+<br><br>
+
+<input type="file" name="file" accept=".txt">
+<br><br>
+
+<select name="length">
+<option value="short">Short</option>
+<option value="medium" selected>Medium</option>
+<option value="long">Long</option>
+</select>
+
+<br><br>
+<button type="submit">Summarize</button>
+</form>
+
+</body>
+</html>
